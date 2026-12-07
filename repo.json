@@ -1,0 +1,8 @@
+{
+  "name": "My CloudStream Repo",
+  "description": "Custom websites repository",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/tasnuvaalom13-glitch/my-cloudstream-plugins/builds/plugins.json"
+  ]
+}
