@@ -1,5 +1,6 @@
 package com.example
 
+import com.fasterxml.jackson.annotation.JsonProperty
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.*
 import org.jsoup.nodes.Element
@@ -87,7 +88,6 @@ class ExampleProvider : MainAPI() {
     ): Boolean {
         val document = app.get(data).document
 
-        // ১. সরাসরি Video.js (<video> বা <source>) থেকে ভিডিও লিংক বের করা
         document.select("video source, video").forEach { video ->
             val src = fixUrl(video.attr("src"))
             if (src.isNotBlank()) {
@@ -100,7 +100,6 @@ class ExampleProvider : MainAPI() {
             }
         }
 
-        // ২. কোনো iframe-এর ভেতর প্লেয়ার থাকলে লোড করা
         document.select("div.pframe iframe, iframe.metaframe, iframe").forEach { frame ->
             val src = fixUrl(frame.attr("src"))
             if (src.isNotBlank()) {
@@ -108,7 +107,6 @@ class ExampleProvider : MainAPI() {
             }
         }
 
-        // ৩. DooPlay প্লেয়ার অপশন (admin-ajax) থাকলে লোড করা
         document.select("ul#playeroptionsul li.dooplay_player_option").forEach { opt ->
             val post = opt.attr("data-post")
             val nume = opt.attr("data-nume")
@@ -129,11 +127,12 @@ class ExampleProvider : MainAPI() {
                 }
             }
         }
+
         return true
     }
 
     data class DooPlayResponse(
-        @com.fasterxml.jackson.annotation.JsonProperty("embed_url")
+        @JsonProperty("embed_url")
         val embedUrl: String? = null
     )
 }
